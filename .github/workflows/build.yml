@@ -3,10 +3,10 @@ name: Build Fabric JAR
 on:
   push:
     branches:
-      - "26.1.2"
+      - "26.2"
   pull_request:
     branches:
-      - "26.1.2"
+      - "26.2"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Minecraft 26.1.2 (Fabric)
+    name: Build Minecraft 26.2 (Fabric)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -34,7 +34,7 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build and remap JAR
+      - name: Build JAR
         run: ./gradlew --no-daemon clean build
 
       - name: Collect distributable JAR
@@ -56,7 +56,7 @@ jobs:
       - name: Upload ready-to-install JAR
         uses: actions/upload-artifact@v4
         with:
-          name: tooltipfixmodern-fabric-26.1.2
+          name: tooltipfixmodern-fabric-26.2
           path: artifacts/*.jar
           if-no-files-found: error
           retention-days: 30
