@@ -35,9 +35,9 @@ java {
 }
 
 jar {
-    inputs.property "projectName", project.name
+    inputs.property "archivesName", project.base.archivesName
 
     from("LICENSE") {
-        rename { "${it}_${project.archivesBaseName}" }
+        rename { "${it}_${inputs.properties.archivesName}" }
     }
 }
